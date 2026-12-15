@@ -19,18 +19,6 @@
       "logo_blanc": false
     },
     {
-      "nom": "PHP",
-      "categorie": "Web",
-      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg",
-      "logo_blanc": false
-    },
-    {
-      "nom": "MySQL",
-      "categorie": "Web",
-      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg",
-      "logo_blanc": true
-    },
-    {
       "nom": "WordPress",
       "categorie": "Web",
       "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/wordpress/wordpress-plain.svg",
@@ -58,12 +46,6 @@
       "nom": "InDesign",
       "categorie": "Design",
       "logo": "/asset/img/logos/indesign.svg",
-      "logo_blanc": false
-    },
-    {
-      "nom": "Premiere Pro",
-      "categorie": "Design",
-      "logo": "/asset/img/logos/premiere-pro.svg",
       "logo_blanc": false
     },
     {

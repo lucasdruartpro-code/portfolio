@@ -31,7 +31,7 @@
         },
         {
           "image": "/asset/img/projets/sortir-telecharger.jpg",
-          "alt": "Landing page Sortir ! : appel à télécharger l'app avec les boutons App Store et Google Play"
+          "alt": "Landing page Sortir ! : appel à télécharger l'app, avec l'icône et le titre Ta prochaine sortie commence ici"
         }
       ]
     },
@@ -66,20 +66,6 @@
       ]
     },
     {
-      "nom": "Stepforge",
-      "type": "E-commerce · 2026",
-      "adresse": "stepforge.fr",
-      "lien": "#",
-      "image": "/asset/img/projets/stepforge.jpg",
-      "image_alt": "Page d'accueil du site Stepforge : une sneaker rouge et noire et le titre Walk the future",
-      "description": "Site e-commerce pour une marque de sneakers premium : hero immersif, boutique, bandeau de marques et mise en page responsive.",
-      "tags": [
-        "HTML",
-        "CSS",
-        "Responsive"
-      ]
-    },
-    {
       "nom": "Les Étangs H2O",
       "type": "Site client · 2026",
       "adresse": "les-etangs-h2o",
@@ -96,16 +82,25 @@
     },
     {
       "nom": "Menta One",
-      "type": "Identité visuelle · Projet de groupe",
-      "adresse": "menta-one — identité",
+      "type": "Identité visuelle · Site e-commerce · Projet de groupe",
+      "adresse": "menta-one — boutique",
       "lien": "#",
-      "slogan": "One mind, One goal",
-      "description": "Logo d'une marque fictive d'accessoires d'entraînement, créé à trois : cahier des charges, valeurs (détermination, discipline, progression), choix graphiques justifiés et analyse sémiologique.",
+      "image": "/asset/img/projets/menta-one.jpg",
+      "image_alt": "Page d'accueil du site Menta One : logo, filtres par marque et catalogue de vêtements de sport avec boutons Ajouter au panier",
+      "description": "Marque fictive de vêtements de sport, créée en groupe de A à Z : l'identité visuelle (logo, valeurs, analyse sémiologique), le design du site, puis le code. En JavaScript, le catalogue s'affiche depuis un fichier de produits et le panier garde les articles, les quantités et le total d'une page à l'autre.",
       "tags": [
-        "Logo",
-        "Branding",
-        "Sémiologie",
+        "Identité visuelle",
+        "Design",
+        "HTML",
+        "CSS",
+        "JavaScript",
         "Travail d'équipe"
+      ],
+      "images": [
+        {
+          "image": "/asset/img/projets/menta-one-panier.jpg",
+          "alt": "Page panier du site Menta One : trois articles avec leurs quantités, le récapitulatif avec le prix total et les modes de paiement"
+        }
       ]
     }
   ]
