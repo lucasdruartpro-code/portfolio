@@ -19,8 +19,8 @@
   "titre_experiences": "Expériences",
   "experiences": [
     {
-      "date": "Actuellement",
-      "en_cours": true,
+      "date": "Oct. — déc. 2026",
+      "en_cours": false,
       "titre": "Employé polyvalent étudiant",
       "lieu": "Flunch",
       "points": [
