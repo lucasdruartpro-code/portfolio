@@ -1615,8 +1615,9 @@ html:not(.anime) .etape h4 {
   margin-top: calc(20 * var(--u));
   min-height: max(2.9em, var(--doigt));
   font-size: calc(17 * var(--t));
-  padding: 0 1.25em;
+  padding: 0 min(1.25em, 22 * var(--u));
   border-radius: 0.7em;
+  white-space: nowrap;
 }
 .anime .etape .ampoule,
 .prochaine .ampoule {
@@ -1673,7 +1674,8 @@ html:not(.anime) .etape h4 {
 }
 .contact-grille {
   display: grid;
-  grid-template-columns: calc(628 * var(--u)) calc(370 * var(--u));
+  /* La colonne de droite s'élargit si l'adresse mail en a besoin (petites fenêtres). */
+  grid-template-columns: calc(628 * var(--u)) minmax(calc(370 * var(--u)), min-content);
   justify-content: space-between;
   margin-top: calc(34 * var(--u));
 }
