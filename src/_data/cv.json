@@ -1,6 +1,10 @@
 {
   "fichier": "/asset/cv/lucas-druart-cv.pdf",
+  "image": "/asset/cv/lucas-druart-cv.webp",
   "bouton_telecharger": "Télécharger en PDF",
   "bouton_portfolio": "Voir mon portfolio",
-  "retour_bureau": "Revenir au bureau"
+  "retour_bureau": "Revenir au bureau",
+  "ouvrir": "Ouvrir le CV en PDF",
+  "aide_tactile": "Touchez le CV pour l'ouvrir en grand.",
+  "version_texte": "Lire le CV en texte"
 }

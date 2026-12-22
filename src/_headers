@@ -1,5 +1,6 @@
 # Lu par Cloudflare Pages : combien de temps le navigateur garde les fichiers lourds.
-# Si une image de asset/scene change, les visiteurs déjà venus la verront au plus tard 7 jours après.
+# Si une image de asset/scene change, il faut augmenter le numéro VERSION dans asset/js/outils.js :
+# sinon, les visiteurs déjà venus voient encore l'ancienne pendant 7 jours.
 
 /asset/scene/*
   Cache-Control: public, max-age=604800

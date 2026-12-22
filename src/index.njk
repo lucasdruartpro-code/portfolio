@@ -91,8 +91,8 @@
       <section class="accueil" id="accueil" aria-label="Mon bureau, la nuit">
         <div class="scene">
           <picture class="fixe">
-            <source media="{{ telephone }}" srcset="/asset/scene/bureau/tel/tout.webp" />
-            <img src="/asset/scene/bureau/ordi/tout.webp" alt="{{ accueil.description_scene }}" loading="lazy" />
+            <source media="{{ telephone }}" srcset="/asset/scene/bureau/tel/tout.webp?v=2" />
+            <img src="/asset/scene/bureau/ordi/tout.webp?v=2" alt="{{ accueil.description_scene }}" loading="lazy" />
           </picture>
           <canvas class="lumieres" aria-hidden="true"></canvas>
           <canvas class="film" aria-hidden="true"></canvas>
@@ -172,6 +172,7 @@
           {# Le CV, affiché dans l'ordinateur portable #}
           <article class="cv" id="cv" aria-labelledby="titre-cv">
             <div class="cv-contenu">
+              <h2 class="cache" id="titre-cv">CV de {{ nom_complet }}</h2>
               <div class="cv-barre">
                 {{ logo(site) }}
                 <div class="cv-boutons">
@@ -179,24 +180,30 @@
                   <a class="bouton petit telecharge" href="{{ cv.fichier }}" download="CV-{{ site.prenom }}-{{ site.nom }}.pdf">{{ icone("telecharger") }}{{ cv.bouton_telecharger }}</a>
                 </div>
               </div>
-              <div class="feuille">
-                <div class="cv-tete">
-                  <div>
-                    <h2 id="titre-cv"><span class="cache">CV de </span>{{ nom_complet }}</h2>
-                    <p class="cv-role">{{ apropos.role }}</p>
-                    {% if apropos.recherche %}<p class="cv-cherche"><span>{{ apropos.recherche }}</span></p>{% endif %}
-                  </div>
-                  <img src="{{ apropos.photo }}" width="800" height="800" alt="" />
-                </div>
-                <ul class="cv-liens">
-                  <li><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
-                  {% if apropos.lieu %}<li>{{ apropos.lieu }}</li>{% endif %}
-                  {% for r in contact.reseaux %}
-                  {% if r.lien %}<li><a href="{{ r.lien }}" target="_blank" rel="noopener">{{ r.nom }}</a></li>{% endif %}
-                  {% endfor %}
-                </ul>
-                <div class="cv-colonnes">
+              {# Le vrai CV, en image. On clique dessus pour ouvrir le PDF. #}
+              <a class="feuille" href="{{ cv.fichier }}" target="_blank" rel="noopener">
+                <img src="{{ cv.image }}" width="2120" height="2998" alt="{{ cv.ouvrir }}" loading="lazy" decoding="async" />
+              </a>
+              <p class="cv-aide">{{ cv.aide_tactile }}</p>
+              {# Le même CV en texte : pour les lecteurs d'écran, et plus facile à lire sur téléphone #}
+              <details class="cv-texte">
+                <summary>{{ cv.version_texte }}{{ icone("bas") }}</summary>
+                <div class="cv-lignes">
                   <div class="cv-gauche">
+                    <section>
+                      <h3>{{ nom_complet }}</h3>
+                      <div class="cv-ligne">
+                        <p>{{ apropos.role }}</p>
+                        {% if apropos.recherche %}<p>{{ apropos.recherche }}</p>{% endif %}
+                        {% if apropos.lieu %}<p>{{ apropos.lieu }}</p>{% endif %}
+                      </div>
+                      <ul class="cv-liens">
+                        <li><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
+                        {% for r in contact.reseaux %}
+                        {% if r.lien %}<li><a href="{{ r.lien }}" target="_blank" rel="noopener">{{ r.nom }}</a></li>{% endif %}
+                        {% endfor %}
+                      </ul>
+                    </section>
                     <section>
                       <h3>{{ parcours.titre_formations }}</h3>
                       {% for e in parcours.formations | reverse %}{{ ligne_cv(e) }}{% endfor %}
@@ -222,7 +229,7 @@
                     {% for e in parcours.experiences | reverse %}{{ ligne_cv(e) }}{% endfor %}
                   </section>
                 </div>
-              </div>
+              </details>
               <p class="cv-fin">
                 <a href="#accueil">{{ icone("haut") }}{{ cv.retour_bureau }}</a>
                 <a href="#a-propos">{{ cv.bouton_portfolio }}{{ icone("droite") }}</a>

@@ -28,6 +28,8 @@ import { economie } from './economie.js';
 import { poussiere } from './poussiere.js';
 
 const BASE = '/asset/scene/bureau/';
+/* Le CV dessiné dans les images du bureau. Si on en met un autre dans l'admin, il est affiché par-dessus. */
+const CV_DESSINE = '/asset/cv/lucas-druart-cv.webp';
 /* Deux bureaux : un large pour l'ordinateur, un haut pour le téléphone. Les places vont de 0 à 1 dans l'image.
    buts : les écrans où l'on peut entrer, et la page qu'ils affichent. main : l'écran du portfolio.
    ferme : celui qui est réservé à l'autre appareil. axe et utile : la partie de l'image à toujours montrer. */
@@ -107,8 +109,10 @@ export function accueil(secours) {
     voile = document.querySelector('.voile');
   const PAGES = {
       page: { el: trouve('.page'), dedans: trouve('.contenu') },
-      cv: { el: trouve('.cv'), dedans: trouve('.cv-contenu') },
+      cv: { el: trouve('.cv'), dedans: trouve('.cv-contenu'), vu: 0 },
     },
+    imageCv = trouve('.feuille img'),
+    cvNeuf = imageCv.getAttribute('src') !== CV_DESSINE,
     /* Les étiquettes des trois appareils, et les messages « c'est réservé à l'autre écran » */
     E = Object.fromEntries([...coin.querySelectorAll('.etiquette')].map((b) => [b.dataset.vers, b])),
     passe = Object.fromEntries([...section.querySelectorAll('.passe')].map((b) => [b.dataset.sur, b]));
@@ -222,6 +226,8 @@ export function accueil(secours) {
       P.el.style.height = P.h + 'px';
       P.el.style.setProperty('--bord', (P.l - l) / 2 + 'px');
       P.rond = T.arrondi[k];
+      P.el.style.left = '0px';
+      P.el.style.borderRadius = P.rond * P.l + 'px';
     }
     const P = PAGES[T.buts[choix]];
     P.haut = Math.max(vue(), P.dedans.offsetHeight);
@@ -484,7 +490,11 @@ export function accueil(secours) {
     const arrive = p >= 0.9999,
       P = PAGES[T.buts[choix]],
       principal = PAGES[T.buts[T.main]],
-      autre = P !== principal;
+      autre = P !== principal,
+      { cv } = PAGES;
+    /* Devant le bureau, on voit le CV dessiné dans le décor (ou le nouveau, dès que son image est arrivée).
+       La vraie page prend sa place quand on avance vers l'écran. */
+    if (cvNeuf && cv.pret) cv.vu = cv.vu > 0.995 ? 1 : suit(cv.vu, 1, 10, dt);
     if (mix < 1)
       habille(
         principal,
@@ -493,12 +503,20 @@ export function accueil(secours) {
         veille.actif ? 1 : gain[T.main],
       );
     if (autre) {
-      P.vu = suit(P.vu ?? 0, 1, 10, dt);
-      if (P.vu > 0.995) P.vu = 1;
       const q = mix > 0 ? vers : place(suitObjet(B.ecrans[choix], choix), 0);
-      habille(P, q, P.vu * borne(L[choix]), mix < 1 ? gain[choix] : 1);
+      habille(P, q, Math.max(cv.vu, borne(mix * 2.5)) * borne(L[choix]), mix < 1 ? gain[choix] : 1);
       if (mix >= 1) principal.el.style.visibility = 'hidden';
-    } else if (mix >= 1) habille(P, vers, 1);
+    } else {
+      if (mix >= 1) habille(P, vers, 1);
+      if (cvNeuf && type === 'ordi' && mix < 1)
+        habille(
+          cv,
+          place(suitObjet(B.ecrans.portable, 'portable'), 0),
+          cv.vu * borne(L.portable) * (1 - mix),
+          gain.portable,
+        );
+      else cv.el.style.visibility = 'hidden';
+    }
     if (arrive)
       Object.assign(P.el.style, {
         transform: 'none',
@@ -528,6 +546,7 @@ export function accueil(secours) {
     if (k === 'telephone' && T.ferme === 'telephone') objet.secoue('telephone', 0.45);
     /* Le CV pèse son poids : on ne le télécharge que si on s'y intéresse. */
     if (k in T.buts) films[k].tout();
+    if (T.buts[k] === 'cv') sortCv();
     const s = k === 'souris' && lum?.axes.souris;
     if (s) {
       const x = (s[0] - led.vx) * B.ratio,
@@ -535,6 +554,14 @@ export function accueil(secours) {
         n = Math.hypot(x, y) || 1;
       objet.pousse((x / n) * 0.0085, (y / n) * 0.006, (x / n) * 0.07);
     } else objet.pousse();
+  }
+  /* La page du CV est posée sur l'écran du portable, et son image se télécharge. */
+  async function sortCv() {
+    if (PAGES.cv.el.classList.contains('la')) return;
+    PAGES.cv.el.classList.add('la');
+    imageCv.loading = 'eager';
+    await imageCv.decode().catch(() => {});
+    PAGES.cv.pret = true;
   }
   function choisit(k, vu = true) {
     choisi = vu;
@@ -545,13 +572,15 @@ export function accueil(secours) {
     const avant = PAGES[T.buts[choix]],
       cv = T.buts[k] === 'cv';
     choix = k;
-    PAGES.cv.vu = 0;
+    if (type === 'tel') PAGES.cv.vu = 0;
     dernierF = '';
     html.classList.toggle('mode-cv', cv);
     if (!calme) {
       PAGES.page.el.inert = cv;
+      PAGES.cv.el.inert = !cv;
       if (avant !== PAGES.page) avant.el.style.visibility = 'hidden';
       film()?.tout();
+      if (cv) sortCv();
     }
     mesure();
     /* Les autres sections étaient cachées pendant le CV : elles se remesurent. */
@@ -715,6 +744,7 @@ export function accueil(secours) {
       choix = T.main;
       html.classList.remove('mode-cv');
       PAGES.page.el.inert = false;
+      PAGES.cv.el.inert = true;
     }
     for (const k of APPAREILS) {
       E[k].querySelector('.nom').textContent = E[k].dataset[type];
@@ -743,9 +773,11 @@ export function accueil(secours) {
     if (vieux()) return;
     mesure();
     dit();
-    /* Le reste attend son tour : la suite du trajet, puis le début de celui du CV. */
+    /* Le reste attend son tour : la suite du trajet, puis le CV et le début de son trajet. */
     films[T.main].tout().then(() => {
-      if (!vieux()) for (const f of Object.values(films)) f.debute();
+      if (vieux()) return;
+      if (type === 'ordi') sortCv();
+      for (const f of Object.values(films)) f.debute();
     });
     try {
       await lumiere;
@@ -841,10 +873,13 @@ export function accueil(secours) {
 
   let poudre = null,
     veille = null;
+  /* Imprimer la page donne le CV : son image doit être là. */
+  addEventListener('beforeprint', () => (imageCv.loading = 'eager'));
   if (calme) {
     prepare().catch(secours);
     return { va, mesuree };
   }
+  PAGES.cv.el.inert = true;
 
   const lieu = (e) => {
       const r = scene.getBoundingClientRect(),
@@ -885,6 +920,8 @@ export function accueil(secours) {
     if (!souris) survole(null);
   });
   addEventListener('keydown', tape);
+  /* Le CV en texte se déplie : la page change de hauteur. */
+  trouve('.cv-texte').addEventListener('toggle', () => html.classList.contains('mode-cv') && mesure());
   /* Le téléphone qu'on penche (seulement là où c'est permis sans rien demander) */
   if (!souris)
     addEventListener('deviceorientation', (e) => {

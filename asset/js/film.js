@@ -37,7 +37,7 @@ export class Film {
     this.encours = new Set();
   }
   async infos() {
-    return (this.F ??= await donnees(this.base + 'film.json'));
+    return (this.F ??= await (this.lecture ??= donnees(this.base + 'film.json')));
   }
   async #recoit(i) {
     if (this.recues.has(i)) return;

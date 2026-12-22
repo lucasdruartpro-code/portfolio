@@ -99,8 +99,11 @@ export function anime(section, image, marge = '10%', sort) {
 
 /* ---------- Attendre et télécharger ---------- */
 export const attend = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Les images de asset/scene restent 7 jours chez le visiteur (voir src/_headers). Quand on en remplace une,
+   on augmente ce numéro, ici et dans src/index.njk : tout le monde voit la nouvelle tout de suite. */
+const VERSION = '?v=2';
 export async function prend(url, options) {
-  const r = await fetch(url, options);
+  const r = await fetch(url.includes('/asset/scene/') ? url + VERSION : url, options);
   if (!r.ok) throw new Error(`${r.status} : ${url}`);
   return r;
 }

@@ -75,7 +75,7 @@ collections:
             widget: list
             min: 1
             summary: "{{fields.nom}} ({{fields.categorie}})"
-            hint: "Les 12 touches du clavier sont des images 3D déjà faites : HTML, CSS, JavaScript, WordPress, Figma, Photoshop, Illustrator, InDesign, Lightroom, DaVinci Resolve, VS Code et GitHub. Une autre compétence s'affiche dans la liste et dans le CV, mais sans touche. Si tu en retires une, sa touche reste sur l'image."
+            hint: "Les 12 touches du clavier sont des images 3D déjà faites : HTML, CSS, JavaScript, WordPress, Figma, Photoshop, Illustrator, InDesign, Lightroom, DaVinci Resolve, VS Code et GitHub. Une autre compétence s'affiche dans la liste et dans le CV en texte, mais sans touche. Si tu en retires une, sa touche reste sur l'image."
             fields:
               - { label: Nom, name: nom, widget: string }
               - { label: Catégorie, name: categorie, widget: string, hint: "Écris-la toujours de la même façon : Web, Design ou Outils. Un nouveau nom crée un nouveau groupe." }
@@ -95,10 +95,10 @@ collections:
             widget: list
             min: 1
             summary: "{{fields.date}} — {{fields.titre}}"
-            hint: "De la plus ancienne à la plus récente. Le CV les remet tout seul dans l'autre sens."
+            hint: "De la plus ancienne à la plus récente. Le CV en texte les remet tout seul dans l'autre sens."
             fields:
               - { label: Titre, name: titre, widget: string }
-              - { label: Titre dans le CV, name: titre_cv, widget: string, required: false, hint: "Laisse vide pour garder le même titre." }
+              - { label: Titre dans le CV en texte, name: titre_cv, widget: string, required: false, hint: "Laisse vide pour garder le même titre." }
               - { label: Lieu ou précision, name: lieu, widget: string, required: false }
               - { label: Date, name: date, widget: string, required: false, hint: "Exemple : Octobre à décembre 2026" }
               - label: Détails
@@ -108,7 +108,7 @@ collections:
                 required: false
                 hint: Deux lignes courtes au maximum, c'est plus joli sous l'ampoule.
                 field: { label: Détail, name: point, widget: string }
-              - label: Détails dans le CV
+              - label: Détails dans le CV en texte
                 name: points_cv
                 label_singular: détail
                 widget: list
@@ -163,13 +163,13 @@ collections:
         label: À propos
         file: src/_data/apropos.json
         fields:
-          - { label: Rôle sous le nom, name: role, widget: string, hint: Affiché aussi dans le CV. }
-          - { label: Ce que je recherche, name: recherche, widget: string, required: false, hint: "La ligne jaune, affichée aussi dans le CV. Laisse vide pour la cacher." }
+          - { label: Rôle sous le nom, name: role, widget: string, hint: Affiché aussi dans le CV en texte. }
+          - { label: Ce que je recherche, name: recherche, widget: string, required: false, hint: "La ligne jaune, affichée aussi dans le CV en texte. Laisse vide pour la cacher." }
           - { label: Présentation, name: presentation, widget: text }
           - { label: À côté de l'école, name: a_cote, widget: text, required: false, hint: "La petite phrase sur ton entreprise. Laisse vide pour la cacher." }
           - { label: Lieu, name: lieu, widget: string, required: false }
           - { label: École, name: ecole, widget: string, required: false }
-          - { label: Photo, name: photo, widget: image, hint: "Une image carrée, 800 × 800 au moins. Elle sert aussi dans le CV." }
+          - { label: Photo, name: photo, widget: image, hint: "Une image carrée, 800 × 800 au moins." }
           - { label: Description de la photo, name: photo_alt, widget: string, hint: Pour les personnes qui ne voient pas l'image. }
           - { label: Bouton vers le CV, name: bouton_cv, widget: string }
           - { label: Bouton vers le contact, name: bouton_contact, widget: string }
@@ -179,10 +179,14 @@ collections:
         label: CV
         file: src/_data/cv.json
         fields:
-          - { label: Fichier PDF, name: fichier, widget: file, hint: "Le CV à télécharger. La page CV du site se remplit toute seule avec À propos, Parcours, Compétences et Contact : pense à garder les deux pareils." }
+          - { label: Fichier PDF, name: fichier, widget: file, hint: "Le CV qu'on télécharge. Quand tu le changes, change aussi l'image juste en dessous." }
+          - { label: Image du CV, name: image, widget: image, hint: "La même page, en image : c'est elle qu'on voit dans « Mon CV » et sur l'ordinateur portable du bureau. Sur Mac : ouvre le PDF dans Aperçu, puis Fichier, Exporter, format PNG, résolution 250." }
           - { label: Bouton pour télécharger, name: bouton_telecharger, widget: string }
           - { label: Lien vers le portfolio, name: bouton_portfolio, widget: string }
           - { label: Lien vers le bureau, name: retour_bureau, widget: string }
+          - { label: Description de l'image, name: ouvrir, widget: string, hint: "Pour les personnes qui ne voient pas l'image : cliquer dessus ouvre le PDF." }
+          - { label: Phrase sous le CV (vue sur téléphone), name: aide_tactile, widget: string }
+          - { label: Bouton de la version texte, name: version_texte, widget: string, hint: "Ce bouton déplie le CV en texte, qui se remplit tout seul avec À propos, Parcours, Compétences et Contact : pense à garder les deux pareils." }
 
       # ---------------------------------------------------------------- Contact
       - name: contact
