@@ -1,52 +1,76 @@
 {
-  "titre_formations": "Formations",
+  "titre_formations": "Formation",
   "formations": [
     {
-      "date": "2026 — 2029",
-      "en_cours": true,
-      "titre": "Bachelor Chef de projet Création numérique & Webdesign",
-      "lieu": "La Manu · Compiègne",
-      "points": []
+      "titre": "Bac Sciences et Technologies de l'Industrie et du Développement Durable",
+      "titre_cv": "Bac STI2D",
+      "lieu": "Spécialité Systèmes d'Information et Numérique",
+      "date": "2023 à 2026",
+      "points": [],
+      "points_cv": []
     },
     {
-      "date": "2023 — 2026",
-      "en_cours": false,
-      "titre": "Bac Sciences et Technologies de l'Industrie et du Développement Durable",
-      "lieu": "Spécialité Systèmes d'Information et Numérique",
-      "points": []
+      "titre": "Bachelor Chef de projet Création numérique & Webdesign",
+      "titre_cv": "",
+      "lieu": "La Manu, Compiègne",
+      "date": "2026 à 2029, en cours",
+      "points": [],
+      "points_cv": []
     }
   ],
-  "titre_experiences": "Expériences",
+  "titre_experiences": "Expérience",
   "experiences": [
     {
-      "date": "Oct. — déc. 2026",
-      "en_cours": false,
-      "titre": "Employé polyvalent étudiant",
-      "lieu": "Flunch",
-      "points": [
-        "Réassort des buffets et vitrines lors des pics d'affluence",
-        "Application des normes d'hygiène (méthode HACCP)"
-      ]
-    },
-    {
-      "date": "Étés 2025 & 2026",
-      "en_cours": false,
-      "titre": "Serveur saisonnier",
-      "lieu": "Le Perroquet 23",
-      "points": [
-        "Service en salle et en terrasse, prise de commande",
-        "Préparation du bar et encaissement lors des soirées"
-      ]
-    },
-    {
-      "date": "Juin 2024",
-      "en_cours": false,
       "titre": "Stagiaire informatique / réseau",
+      "titre_cv": "",
       "lieu": "Smart Wood",
+      "date": "Juin 2024",
       "points": [
         "Configuration de routeurs et mise en place de serveurs",
         "Initiation au développement"
+      ],
+      "points_cv": [
+        "Configuration de routeurs",
+        "Mise en place de serveurs",
+        "Initiation au développement"
+      ]
+    },
+    {
+      "titre": "Serveur saisonnier",
+      "titre_cv": "",
+      "lieu": "Le Perroquet 23",
+      "date": "Étés 2025 et 2026",
+      "points": [
+        "Service en salle et en terrasse, prise de commande",
+        "Préparation du bar et encaissement lors des soirées"
+      ],
+      "points_cv": [
+        "Service en salle et en terrasse : prise de commande, envoi en cuisine, service des tables",
+        "Préparation du bar avant le service",
+        "Encaissement et service lors des soirées événementielles"
+      ]
+    },
+    {
+      "titre": "Employé polyvalent étudiant",
+      "titre_cv": "",
+      "lieu": "Flunch",
+      "date": "Octobre à décembre 2026",
+      "points": [
+        "Réassort des buffets et vitrines lors des pics d'affluence",
+        "Application des normes d'hygiène (méthode HACCP)"
+      ],
+      "points_cv": [
+        "Réassort des buffets, des stands et des vitrines réfrigérées lors des pics d'affluence",
+        "Propreté de la salle, débarrassage des tables et tri sélectif",
+        "Normes d'hygiène et de sécurité alimentaire (méthode HACCP)"
       ]
     }
-  ]
+  ],
+  "prochaine": {
+    "visible": true,
+    "titre": "Stage en webdesign",
+    "lieu": "Chez vous ?",
+    "date": "Du 26 avril au 18 juin 2027, puis une alternance",
+    "bouton": "Proposer un stage"
+  }
 }

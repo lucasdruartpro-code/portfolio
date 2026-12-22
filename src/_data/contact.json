@@ -1,6 +1,5 @@
 {
-  "titre_ligne_1": "Travaillons",
-  "titre_ligne_2": "ensemble",
+  "titre": "Travaillons ensemble",
   "email": "lucasdruart.pro@gmail.com",
   "formulaire": {
     "objet_mail": "Nouveau message depuis le portfolio",
@@ -25,10 +24,9 @@
       }
     ],
     "exemple_message": "Parlez-moi de votre projet…",
-    "bouton": "Envoyer le message →"
+    "bouton": "Envoyer le message"
   },
   "titre_direct": "Ou directement",
-  "titre_reseaux": "Ailleurs",
   "reseaux": [
     {
       "nom": "GitHub",
@@ -37,6 +35,10 @@
     {
       "nom": "LinkedIn",
       "lien": "https://www.linkedin.com/in/lucas-druart-2a49093aa/"
+    },
+    {
+      "nom": "Behance",
+      "lien": ""
     }
   ]
 }

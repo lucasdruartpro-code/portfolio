@@ -1,366 +1,449 @@
-{# Gabarit du site : les textes viennent de src/_data, modifiables depuis /admin #}
-{% macro ligne(etape) %}
-                    <div class="timeline__item reveal">
-                        <span class="timeline__date">{{ etape.date }}{% if etape.en_cours %} · <b>En cours</b>{% endif %}</span>
-                        <h4>{{ etape.titre }}</h4>
-                        <p class="timeline__place">{{ etape.lieu }}</p>
-                        {% if etape.points and etape.points.length %}
-                        <ul>
-                            {% for point in etape.points %}<li>{{ point }}</li>{% endfor %}
-                        </ul>
-                        {% endif %}
-                    </div>
-{% endmacro %}
-<!DOCTYPE html>
+{# Gabarit du site. Les textes et les images viennent de src/_data, modifiables depuis /admin. #}
+{%- from "morceaux.njk" import icone, molette, logo, ampoule, etape, ligne_cv -%}
+{%- set nom_complet = site.prenom + " " + site.nom -%}
+{%- set telephone = "(max-width: 760px) and (max-aspect-ratio: 3/5), (max-width: 519px)" -%}
+{%- set etroit = "(max-width: 760px), (max-aspect-ratio: 1/1)" -%}
+{%- set modules = ["outils", "gl", "lampe", "accueil", "lumieres", "film", "objets", "economie", "poussiere", "portrait", "competences", "pave", "projets", "agrandi", "parcours", "mur", "contact", "formulaire", "menu"] -%}
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{{ site.titre_onglet }}</title>
-    <meta name="description" content="{{ site.description }}">
-    <meta name="theme-color" content="#160034">
-    <link rel="icon" href="/asset/img/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="/asset/img/favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="/asset/img/apple-touch-icon.png">
+    <meta name="description" content="{{ site.description }}" />
+    <link rel="canonical" href="{{ site.adresse }}/" />
+    <meta name="theme-color" content="#0e0024" />
 
-    <!-- Polices : Bowlby One (titres, comme sur le CV) + Space Mono (texte) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    {# Ce qui s'affiche quand on partage le lien (LinkedIn, message…) #}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="{{ site.adresse }}/" />
+    <meta property="og:title" content="{{ site.titre_onglet }}" />
+    <meta property="og:description" content="{{ site.description }}" />
+    <meta property="og:image" content="{{ site.adresse }}{{ site.image_partage }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="stylesheet" href="/asset/css/styles.css">
+    <link rel="icon" href="/asset/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/asset/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/asset/img/apple-touch-icon.png" />
 
-    <!-- Indique au CSS que le JS est actif (sinon tout reste visible sans animation) -->
-    <script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
+    <link rel="preload" href="/asset/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/asset/fonts/hepta-slab.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/asset/css/styles.css" />
+    <link id="sans-js" rel="stylesheet" href="/asset/css/sans-js.css" media="(scripting: none)" />
 
-    <!-- ===== ÉCRAN DE CHARGEMENT ===== -->
-    <div class="loader" aria-hidden="true">
-        <div class="loader__box" data-frame>{{ site.initiales }}</div>
-        <span class="loader__count">0%</span>
-    </div>
+    {# Le mot « anime » sur <html> lance la version animée. On garde la version simple si le visiteur a réduit
+       les animations ou économise ses données, si son navigateur est trop vieux, ou si l'adresse finit par ?simple. #}
+    <script>
+      if (
+        'noModule' in document.createElement('script') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !(navigator.connection && navigator.connection.saveData) &&
+        !/[?&]simple/.test(location.search)
+      )
+        document.documentElement.classList.add('anime');
+    </script>
+    {%- for m in modules %}
+    <link rel="modulepreload" href="/asset/js/{{ m }}.js" />
+    {%- endfor %}
+    <script type="module" src="/asset/js/main.js" onerror="document.documentElement.classList.remove('anime'); document.getElementById('sans-js').media = 'all'"></script>
+  </head>
+  <body>
+    <a class="evite" href="#a-propos">Aller au contenu</a>
 
-    <!-- ===== CURSEUR PERSONNALISÉ (style Figma) ===== -->
-    <div class="cursor" aria-hidden="true">
-        <svg viewBox="0 0 16 16" width="18" height="18"><path d="M1 1l5.5 13.5 2-5.5 5.5-2z"/></svg>
-        <span class="cursor__label">Vous</span>
-    </div>
-
-    <!-- Barre de progression du scroll -->
-    <div class="progress" aria-hidden="true"></div>
-
-    <!-- ===== NAVIGATION ===== -->
-    <header class="nav">
-        <a href="#accueil" class="nav__logo" data-cursor="Accueil">{{ site.initiales }}</a>
-        <nav class="nav__links">
-            <a href="#apropos"><span>01</span>{{ site.menu.apropos }}</a>
-            <a href="#projets"><span>02</span>{{ site.menu.projets }}</a>
-            <a href="#competences"><span>03</span>{{ site.menu.competences }}</a>
-            <a href="#parcours"><span>04</span>{{ site.menu.parcours }}</a>
-            <a href="#contact" class="nav__cta"><span>05</span>{{ site.menu.contact }}</a>
-        </nav>
-        <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false">
-            <span></span><span></span>
-        </button>
+    {# ---------- La barre qui revient quand on remonte, et le menu du téléphone ---------- #}
+    <header class="barre" inert>
+      {{ logo(site) }}
+      <nav aria-label="Menu rapide">
+        <a href="#a-propos">{{ site.menu.apropos }}</a>
+        <a href="#competences">{{ site.menu.competences }}</a>
+        <a href="#projets">{{ site.menu.projets }}</a>
+        <a href="#parcours">{{ site.menu.parcours }}</a>
+        <a href="#cv">{{ site.menu.cv }}</a>
+        <a class="bouton contour petit" href="#contact">{{ site.menu.contact }}</a>
+      </nav>
+      <button class="menu" type="button" aria-label="Ouvrir le menu">{{ icone("menu") }}</button>
     </header>
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="accueil">
-        <div class="hero__text">
-            <p class="pill reveal"><span class="pill__dot"></span>{{ accueil.badge }}</p>
-
-            <h1 class="hero__name">
-                <span class="split">{{ site.prenom }}</span>
-                <span class="split">{{ site.nom }}</span>
-            </h1>
-
-            <p class="hero__role reveal">{{ accueil.role | e | nl2br }}</p>
-
-            <!-- Le mot change tout seul (voir main.js) -->
-            <p class="hero__typing reveal" aria-hidden="true">
-                <span class="hero__prompt">&gt;</span> {{ accueil.debut_phrase }} <span class="typing" data-words="{{ accueil.mots | join('|') }}"></span><span class="caret">_</span>
-            </p>
-
-            <div class="hero__buttons reveal">
-                <a href="#projets" class="btn btn--plein magnetic" data-cursor="Go !">{{ accueil.bouton_projets }}</a>
-                <a href="#contact" class="btn btn--contour magnetic" data-cursor="Écrire">{{ accueil.bouton_contact }}</a>
-            </div>
+    <dialog class="volet" aria-label="Menu">
+      <div class="volet-page">
+        <div class="volet-tete">
+          {{ logo(site) }}
+          <button class="menu fermer-volet" type="button" autofocus aria-label="Fermer le menu">{{ icone("croix") }}</button>
         </div>
+        <nav aria-label="Menu principal">
+          <a href="#a-propos">{{ site.menu.apropos }}</a>
+          <a href="#competences">{{ site.menu.competences }}</a>
+          <a href="#projets">{{ site.menu.projets }}</a>
+          <a href="#parcours">{{ site.menu.parcours }}</a>
+          <a href="#contact">{{ site.menu.contact }}</a>
+        </nav>
+        <a class="bouton" href="#cv">{{ icone("page") }}{{ apropos.bouton_cv }}</a>
+      </div>
+    </dialog>
 
-        <div class="hero__visual reveal">
-            <!-- Cadre de sélection façon Figma (les poignées sont ajoutées en JS) -->
-            <div class="hero__frame" data-frame>
-                <span class="frame-tag">{{ accueil.photo_etiquette }}</span>
-                <span class="hero__canvas">
-                    <img src="{{ accueil.photo }}" alt="{{ accueil.photo_alt }}" class="hero__photo">
-                </span>
-                <span class="frame-size">800 × 800</span>
-            </div>
-
-            <!-- Faux curseur « Lucas » qui se balade, comme en multijoueur sur Figma -->
-            <div class="fake-cursor" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="18" height="18"><path d="M1 1l5.5 13.5 2-5.5 5.5-2z"/></svg>
-                <span>{{ accueil.nom_curseur }}</span>
-            </div>
-        </div>
-
-        <a href="#apropos" class="hero__scroll" data-cursor="Descendre">
-            <span>Scroll</span>
-            <span class="hero__scroll-line"></span>
-        </a>
-    </section>
-
-    <!-- ===== BANDEAU DÉFILANT ===== -->
-    <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee">
-        <div class="marquee__track">
-            {% for mot in accueil.bandeau %}<span>{{ mot }}</span>{% endfor %}
-            <!-- Copie pour que la boucle soit continue -->
-            {% for mot in accueil.bandeau %}<span>{{ mot }}</span>{% endfor %}
-        </div>
-    </div>
-    </div>
+    <div class="voile" aria-hidden="true"></div>
 
     <main>
+      {# ---------- Le bureau. L'écran choisi devient la page « À propos » ou le CV. ---------- #}
+      <section class="accueil" id="accueil" aria-label="Mon bureau, la nuit">
+        <div class="scene">
+          <picture class="fixe">
+            <source media="{{ telephone }}" srcset="/asset/scene/bureau/tel/tout.webp" />
+            <img src="/asset/scene/bureau/ordi/tout.webp" alt="{{ accueil.description_scene }}" loading="lazy" />
+          </picture>
+          <canvas class="lumieres" aria-hidden="true"></canvas>
+          <canvas class="film" aria-hidden="true"></canvas>
+          <canvas class="poussiere" aria-hidden="true"></canvas>
 
-        <!-- ===== 01 À PROPOS ===== -->
-        <section class="section about" id="apropos">
-            <div class="section__head">
-                <span class="section__num">01</span>
-                <h2 class="section__title split">{{ site.menu.apropos }}</h2>
-            </div>
+          {# Ce qui est posé sur le bureau : les étiquettes des trois appareils, les messages et la phrase du bas #}
+          <div class="etiquettes" role="group" aria-label="Choisir un écran">
+            <button class="etiquette" type="button" aria-pressed="false" data-vers="ecran" data-ordi="{{ accueil.etiquette_portfolio }}" data-tel="{{ accueil.etiquette_ordinateur }}">
+              <span class="nom">{{ accueil.etiquette_portfolio }}</span>
+              <span class="suite">{{ molette() }}{{ accueil.defiler_portfolio }}</span>
+            </button>
+            <button class="etiquette" type="button" aria-pressed="false" data-vers="portable" data-ordi="{{ accueil.etiquette_cv }}" data-tel="{{ accueil.etiquette_cv }}">
+              <span class="nom">{{ accueil.etiquette_cv }}</span>
+              <span class="suite">{{ molette() }}{{ accueil.defiler_cv }}</span>
+            </button>
+            <button class="etiquette" type="button" aria-pressed="false" data-vers="telephone" data-ordi="{{ accueil.etiquette_telephone }}" data-tel="{{ accueil.etiquette_portfolio }}">
+              <span class="nom">{{ accueil.etiquette_telephone }}</span>
+              <span class="suite">{{ molette() }}{{ accueil.defiler_portfolio }}</span>
+            </button>
+          </div>
 
-            <div class="about__grid">
-                <!-- Les mots s'allument un par un au scroll (voir main.js) -->
-                <blockquote class="about__quote">
-                    <span class="about__mark">“</span>
-                    <p class="words" data-keys="{{ apropos.mots_cles | join('|') }}">{{ apropos.citation }}</p>
-                </blockquote>
+          <div class="passe" data-sur="ordi" role="status" hidden>
+            <img class="qr" src="{{ accueil.message_telephone.qr }}" width="124" height="124" loading="lazy" alt="Code QR vers {{ site.adresse | replace('https://', '') }}" />
+            <p><strong>{{ accueil.message_telephone.titre }}</strong> {{ accueil.message_telephone.texte }}</p>
+            <button type="button" aria-label="Fermer">{{ icone("croix") }}</button>
+          </div>
+          <div class="passe" data-sur="tel" role="status" hidden>
+            <p><strong>{{ accueil.message_ordinateur.titre }}</strong> {{ accueil.message_ordinateur.texte }}</p>
+            <button type="button" aria-label="Fermer">{{ icone("croix") }}</button>
+          </div>
 
-                <div class="about__side">
-                    <ul class="about__infos reveal">
-                        <li>
-                            <span class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-                            {{ apropos.lieu }}
-                        </li>
-                        <li>
-                            <span class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg></span>
-                            {{ apropos.ecole }}
-                        </li>
-                        {% if apropos.statut %}
-                        <li>
-                            <span class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg></span>
-                            {{ apropos.statut }}
-                        </li>
-                        {% endif %}
-                        <li>
-                            <span class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg></span>
-                            {{ contact.email }}
-                        </li>
-                    </ul>
+          <p class="invite">
+            <span class="base"><span class="clic">{{ accueil.invitation_clic }}</span><span class="doigt">{{ accueil.invitation_doigt }}</span></span>
+            <span class="apres"><span class="phrase"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="molette" d="M12 4v15m0 0 5.5-5.5M12 19l-5.5-5.5" /></svg></span>
+          </p>
 
-                    <ul class="about__stats reveal">
-                        {% for chiffre in apropos.chiffres %}
-                        <li><strong class="counter" data-target="{{ chiffre.valeur }}"{% if chiffre.depart %} data-start="{{ chiffre.depart }}"{% endif %}>{{ chiffre.depart or 0 }}</strong>{{ chiffre.libelle }}</li>
-                        {% endfor %}
-                    </ul>
-
-                    {% if apropos.cv %}
-                    <a href="{{ apropos.cv }}" class="btn btn--plein magnetic about__cv reveal" download="CV-Lucas-Druart.pdf" data-cursor="Télécharger">Télécharger mon CV</a>
-                    {% endif %}
+          {# La page « À propos », affichée dans l'écran du bureau #}
+          <div class="page">
+            <span class="ilot" aria-hidden="true"></span>
+            {# L'écran de veille, si personne ne bouge pendant un moment #}
+            <div class="economie" aria-hidden="true"><span class="logo"><span>{{ site.initiales }}</span></span></div>
+            <div class="contenu">
+              <header class="entete">
+                {{ logo(site) }}
+                <nav aria-label="Menu principal">
+                  <a href="#a-propos" aria-current="true">{{ site.menu.apropos }}</a>
+                  <a href="#competences">{{ site.menu.competences }}</a>
+                  <a href="#projets">{{ site.menu.projets }}</a>
+                  <a href="#parcours">{{ site.menu.parcours }}</a>
+                  <a class="bouton contour petit" href="#contact">{{ site.menu.contact }}</a>
+                </nav>
+                <button class="menu" type="button" aria-label="Ouvrir le menu">{{ icone("menu") }}</button>
+              </header>
+              <div class="apropos">
+                <div class="apropos-texte">
+                  <h1>{{ site.prenom }} <span>{{ site.nom }}</span></h1>
+                  <p class="role">{{ apropos.role }}</p>
+                  {% if apropos.recherche %}<p class="recherche">{{ apropos.recherche }}</p>{% endif %}
+                  <p class="presentation">{{ apropos.presentation }}</p>
+                  {% if apropos.a_cote %}<p class="a-cote">{{ apropos.a_cote }}</p>{% endif %}
+                  <ul class="infos">
+                    {% if apropos.lieu %}<li>{{ icone("lieu") }}{{ apropos.lieu }}</li>{% endif %}
+                    {% if apropos.ecole %}<li>{{ icone("ecole") }}{{ apropos.ecole }}</li>{% endif %}
+                  </ul>
+                  <div class="actions">
+                    <a class="bouton" href="#cv">{{ icone("page") }}{{ apropos.bouton_cv }}</a>
+                    <a class="bouton contour" href="#contact">{{ apropos.bouton_contact }}</a>
+                  </div>
                 </div>
+                <figure class="portrait">
+                  <img src="{{ apropos.photo }}" width="800" height="800" alt="{{ apropos.photo_alt }}" />
+                </figure>
+              </div>
             </div>
-        </section>
+          </div>
 
-        <!-- ===== 02 PROJETS ===== -->
-        <section class="section projects" id="projets">
-            <div class="section__head">
-                <span class="section__num">02</span>
-                <h2 class="section__title split">{{ site.menu.projets }}</h2>
-                <span class="section__count">({{ projets.liste.length | deuxChiffres }})</span>
-            </div>
-
-            <div class="projects__stack">
-
-                {% for projet in projets.liste %}
-                <details class="project reveal">
-                    <summary class="project__head" data-cursor="Ouvrir / fermer">
-                        <span class="project__num">{{ loop.index | deuxChiffres }}</span>
-                        <h3>{{ projet.nom }}</h3>
-                        <span class="project__type">{{ projet.type }}</span>
-                        <span class="project__toggle" aria-hidden="true"></span>
-                    </summary>
-                    <div class="project__body">
-                        {# Sans adresse (lien vide ou #), l'image n'est pas cliquable #}
-                        {% set enLigne = projet.lien and projet.lien != '#' %}
-                        <div class="project__media">
-                        <{{ 'a' if enLigne else 'div' }}{% if enLigne %} href="{{ projet.lien }}" target="_blank" rel="noopener" data-cursor="Voir le projet"{% endif %} class="project__screen" data-frame>
-                            <span class="project__bar"><i></i><i></i><i></i><em>{{ projet.adresse }}</em></span>
-                            {% if projet.image %}
-                            <span class="project__img"><img src="{{ projet.image }}" alt="{{ projet.image_alt }}" loading="lazy"></span>
-                            {% else %}
-                            <!-- Sans image : une planche avec le nom et le slogan du projet -->
-                            <span class="project__img brand">
-                                <span class="brand__name">{{ projet.nom }}</span>
-                                {% if projet.slogan %}<span class="brand__slogan">{{ projet.slogan }}</span>{% endif %}
-                            </span>
-                            {% endif %}
-                        </{{ 'a' if enLigne else 'div' }}>
-                        {# Plusieurs images : des vignettes sous l'image, un clic l'affiche en grand #}
-                        {% if projet.image and projet.images and projet.images.length %}
-                        <ul class="project__thumbs" aria-label="Autres images du projet {{ projet.nom }}">
-                            <li><button type="button" class="project__thumb" aria-pressed="true" data-src="{{ projet.image }}" data-alt="{{ projet.image_alt }}" data-cursor="Voir"><img src="{{ projet.image }}" alt="{{ projet.image_alt }}" loading="lazy"></button></li>
-                            {% for visuel in projet.images %}
-                            <li><button type="button" class="project__thumb" aria-pressed="false" data-src="{{ visuel.image }}" data-alt="{{ visuel.alt }}" data-cursor="Voir"><img src="{{ visuel.image }}" alt="{{ visuel.alt }}" loading="lazy"></button></li>
-                            {% endfor %}
-                        </ul>
-                        {% endif %}
-                        </div>
-                        <div class="project__info">
-                            <p>{{ projet.description }}</p>
-                            <ul class="tags">{% for tag in projet.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
-                        </div>
-                    </div>
-                </details>
-                {% endfor %}
-
-            </div>
-        </section>
-
-        <!-- ===== 03 COMPÉTENCES ===== -->
-        <section class="section skills" id="competences">
-            <div class="section__head">
-                <span class="section__num">03</span>
-                <h2 class="section__title split">{{ site.menu.competences }}</h2>
-            </div>
-
-            <!-- Filtres (voir main.js) -->
-            <div class="skills__filters reveal" role="group" aria-label="Filtrer les compétences">
-                <button class="filter is-active" data-filter="tout">Tout</button>
-                {% for categorie in competences.liste | categories %}
-                <button class="filter" data-filter="{{ categorie | slugify }}">{{ categorie }}</button>
-                {% endfor %}
-            </div>
-
-            <ul class="skills__grid">
-                {% for competence in competences.liste %}
-                <li class="skill reveal" data-cat="{{ competence.categorie | slugify }}">{% if competence.logo %}<img{% if competence.logo_blanc %} class="skill__clair"{% endif %} src="{{ competence.logo }}" alt="">{% endif %}{{ competence.nom }}</li>
-                {% endfor %}
-            </ul>
-
-            <!-- Savoir-être tirés des expériences pro -->
-            <div class="skills__soft reveal">
-                <p>{{ competences.savoir_etre_titre }}</p>
-                <ul class="tags tags--jaune">
-                    {% for qualite in competences.savoir_etre %}<li>{{ qualite }}</li>{% endfor %}
+          {# Le CV, affiché dans l'ordinateur portable #}
+          <article class="cv" id="cv" aria-labelledby="titre-cv">
+            <div class="cv-contenu">
+              <div class="cv-barre">
+                {{ logo(site) }}
+                <div class="cv-boutons">
+                  <a class="bouton contour petit" href="#a-propos">{{ cv.bouton_portfolio }}</a>
+                  <a class="bouton petit telecharge" href="{{ cv.fichier }}" download="CV-{{ site.prenom }}-{{ site.nom }}.pdf">{{ icone("telecharger") }}{{ cv.bouton_telecharger }}</a>
+                </div>
+              </div>
+              <div class="feuille">
+                <div class="cv-tete">
+                  <div>
+                    <h2 id="titre-cv"><span class="cache">CV de </span>{{ nom_complet }}</h2>
+                    <p class="cv-role">{{ apropos.role }}</p>
+                    {% if apropos.recherche %}<p class="cv-cherche"><span>{{ apropos.recherche }}</span></p>{% endif %}
+                  </div>
+                  <img src="{{ apropos.photo }}" width="800" height="800" alt="" />
+                </div>
+                <ul class="cv-liens">
+                  <li><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></li>
+                  {% if apropos.lieu %}<li>{{ apropos.lieu }}</li>{% endif %}
+                  {% for r in contact.reseaux %}
+                  {% if r.lien %}<li><a href="{{ r.lien }}" target="_blank" rel="noopener">{{ r.nom }}</a></li>{% endif %}
+                  {% endfor %}
                 </ul>
-            </div>
-        </section>
-
-        <!-- ===== 04 PARCOURS ===== -->
-        <section class="section path" id="parcours">
-            <div class="section__head">
-                <span class="section__num">04</span>
-                <h2 class="section__title split">{{ site.menu.parcours }}</h2>
-            </div>
-
-            <div class="path__grid">
-                <div class="timeline">
-                    <h3 class="timeline__title">{{ parcours.titre_formations }}</h3>
-                    <span class="timeline__track"><span class="timeline__fill"></span></span>
-
-                    {% for etape in parcours.formations %}{{ ligne(etape) }}{% endfor %}
+                <div class="cv-colonnes">
+                  <div class="cv-gauche">
+                    <section>
+                      <h3>{{ parcours.titre_formations }}</h3>
+                      {% for e in parcours.formations | reverse %}{{ ligne_cv(e) }}{% endfor %}
+                    </section>
+                    <section>
+                      <h3>{{ site.menu.competences }}</h3>
+                      {% for groupe in competences.liste | categories %}
+                      <div class="cv-ligne">
+                        <h4>{{ groupe }}</h4>
+                        <p>{% set virgule = joiner(", ") %}{% for c in competences.liste %}{% if c.categorie == groupe %}{{ virgule() }}{{ c.nom }}{% endif %}{% endfor %}</p>
+                      </div>
+                      {% endfor %}
+                      {% if competences.savoir_etre and competences.savoir_etre.length %}
+                      <div class="cv-ligne">
+                        <h4>{{ competences.savoir_etre_titre }}</h4>
+                        <p>{{ competences.savoir_etre | join(", ") }}</p>
+                      </div>
+                      {% endif %}
+                    </section>
+                  </div>
+                  <section class="cv-droite">
+                    <h3>{{ parcours.titre_experiences }}</h3>
+                    {% for e in parcours.experiences | reverse %}{{ ligne_cv(e) }}{% endfor %}
+                  </section>
                 </div>
-
-                <div class="timeline">
-                    <h3 class="timeline__title">{{ parcours.titre_experiences }}</h3>
-                    <span class="timeline__track"><span class="timeline__fill"></span></span>
-
-                    {% for etape in parcours.experiences %}{{ ligne(etape) }}{% endfor %}
-                </div>
+              </div>
+              <p class="cv-fin">
+                <a href="#accueil">{{ icone("haut") }}{{ cv.retour_bureau }}</a>
+                <a href="#a-propos">{{ cv.bouton_portfolio }}{{ icone("droite") }}</a>
+              </p>
             </div>
-        </section>
+          </article>
 
-        <!-- ===== 05 CONTACT ===== -->
-        <section class="section contact" id="contact">
-            <span class="section__num">05 — {{ site.menu.contact }}</span>
-            <h2 class="contact__title">
-                <span class="split">{{ contact.titre_ligne_1 }}</span>
-                <span class="split contact__outline">{{ contact.titre_ligne_2 }}</span>
-            </h2>
+          {# La barre de chargement, posée sur le grand écran pendant qu'il démarre #}
+          <div class="chargement" aria-hidden="true">
+            <span class="logo"><span>{{ site.initiales }}</span></span>
+            <i><b></b></i>
+          </div>
+        </div>
+        <span class="ancre" id="a-propos"></span>
+      </section>
 
-            <div class="contact__grid">
+      {# ---------- Les compétences : un clavier dont les touches s'allument ---------- #}
+      {% set pastilles = { "Web": "creme", "Design": "violet", "Outils": "jaune" } %}
+      <section class="competences" id="competences" aria-labelledby="titre-competences">
+        <div class="colle">
+          <div class="pave" aria-hidden="true">
+            <picture>
+              <source media="{{ etroit }}" srcset="/asset/scene/touches/tel/tout.webp" />
+              <img src="/asset/scene/touches/ordi/tout.webp" alt="" loading="lazy" />
+            </picture>
+            <canvas class="approche"></canvas>
+            <canvas class="touches"></canvas>
+          </div>
+          <div class="competences-texte">
+            <h2 id="titre-competences">{{ site.menu.competences }}</h2>
+            <dl class="groupes">
+              {% for groupe in competences.liste | categories %}
+              <div>
+                <dt>{% if pastilles[groupe] %}<i class="pastille {{ pastilles[groupe] }}"></i>{% endif %}{{ groupe }}</dt>
+                <dd>
+                  {% for c in competences.liste %}
+                  {% if c.categorie == groupe %}
+                  {% set touche = c.nom | touche %}
+                  <span{% if touche %} data-touche="{{ touche }}"{% endif %}>{{ c.nom }}</span>
+                  {% endif %}
+                  {% endfor %}
+                </dd>
+              </div>
+              {% endfor %}
+              {% if competences.savoir_etre and competences.savoir_etre.length %}
+              <div>
+                <dt>{{ competences.savoir_etre_titre }}</dt>
+                <dd class="phrase">{{ competences.savoir_etre | join(", ") }}</dd>
+              </div>
+              {% endif %}
+            </dl>
+          </div>
+        </div>
+      </section>
 
-                <!-- Formulaire : Web3Forms reçoit les messages et les envoie par mail
-                     (la clé est publique, elle sert juste à savoir à quelle adresse envoyer) -->
-                <form class="form reveal" action="https://api.web3forms.com/submit" method="POST" novalidate>
-                    <input type="hidden" name="access_key" value="{{ contact.formulaire.cle_web3forms }}">
-                    <input type="hidden" name="subject" value="{{ contact.formulaire.objet_mail }}">
-                    <input type="hidden" name="from_name" value="Portfolio Lucas Druart">
-                    <!-- Piège à robots : un humain ne voit pas cette case et la laisse décochée -->
-                    <input type="checkbox" name="botcheck" class="form__piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      {# ---------- Les projets : des images en morceaux qui s'assemblent quand on avance ---------- #}
+      {% set projets_montres = projets.liste | montrables %}
+      <section class="projets" id="projets" aria-labelledby="titre-projets" style="--n: {{ projets_montres.length }}">
+        <div class="plateau">
+          <canvas class="espace" aria-hidden="true"></canvas>
+          <i class="metre" aria-hidden="true"></i>
+          <div class="tete">
+            <h2 id="titre-projets">{{ site.menu.projets }}</h2>
+            <nav class="sommaire" aria-label="Aller à un projet">
+              {% for p in projets_montres %}
+              <a href="#{{ p.ancre }}"><span>{{ p.nom }}</span></a>
+              {% endfor %}
+            </nav>
+          </div>
 
-                    <fieldset class="form__sujets">
-                        <legend>{{ contact.formulaire.question }}</legend>
-                        {% for sujet in contact.formulaire.sujets %}
-                        <label><input type="radio" name="Objet" value="{{ sujet.valeur }}"{% if loop.first %} checked{% endif %}><span>{{ sujet.libelle }}</span></label>
-                        {% endfor %}
-                    </fieldset>
+          {% for p in projets_montres %}
+          <article class="projet" id="{{ p.ancre }}">
+            <button class="vignette" type="button" tabindex="-1" aria-hidden="true">
+              <img src="{{ p.images[0].image }}" width="1200" height="750" alt="" loading="lazy" />
+            </button>
+            <h3>{{ p.nom }}</h3>
+            <p class="type">{{ p.type }}{% if p.precision %}<span>{{ p.precision }}</span>{% endif %}</p>
+            <button class="bouton contour petit agrandir" type="button" aria-label="Agrandir le projet {{ p.nom }}">Agrandir {{ icone("agrandir") }}</button>
 
-                    <div class="form__ligne">
-                        <div class="form__champ">
-                            <label for="nom">Nom &amp; prénom</label>
-                            <input type="text" id="nom" name="Nom" autocomplete="name" placeholder="Jean Dupont" required>
-                            <span class="form__erreur">Indiquez votre nom.</span>
-                        </div>
-                        <div class="form__champ">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" autocomplete="email" placeholder="jean@exemple.fr" required>
-                            <span class="form__erreur">Indiquez un email valide.</span>
-                        </div>
-                    </div>
-
-                    <div class="form__champ">
-                        <label for="entreprise">Entreprise <em>(facultatif)</em></label>
-                        <input type="text" id="entreprise" name="Entreprise" autocomplete="organization" placeholder="Nom de l'entreprise ou de l'école">
-                    </div>
-
-                    <div class="form__champ">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="Message" rows="6" placeholder="{{ contact.formulaire.exemple_message }}" required minlength="10"></textarea>
-                        <span class="form__erreur">Écrivez au moins quelques mots (10 caractères).</span>
-                    </div>
-
-                    <div class="form__bas">
-                        <button type="submit" class="btn btn--plein magnetic form__envoyer" data-cursor="Envoyer">{{ contact.formulaire.bouton }}</button>
-                        <p class="form__statut" role="status" aria-live="polite"></p>
-                    </div>
-                </form>
-
-                <aside class="contact__aside reveal">
-                    <p class="contact__label">{{ contact.titre_direct }}</p>
-                    <a href="mailto:{{ contact.email }}" class="contact__mail" data-cursor="Écrire">{{ contact.email }}</a>
-                    <button class="btn btn--contour contact__copy magnetic" data-email="{{ contact.email }}">Copier l'adresse</button>
-
-                    <p class="contact__label">{{ contact.titre_reseaux }}</p>
-                    <ul class="contact__socials">
-                        {% for reseau in contact.reseaux %}
-                        <li><a href="{{ reseau.lien }}" target="_blank" rel="noopener" data-cursor="{{ reseau.nom }}">{{ reseau.nom }} ↗</a></li>
-                        {% endfor %}
-                    </ul>
-                </aside>
+            {# Le contenu de la grande fenêtre #}
+            <div class="detail" hidden>
+              <ul class="images">
+                {% for i in p.images %}
+                <li><img src="{{ i.image }}" width="1200" height="750" alt="{{ i.alt }}" loading="lazy" /></li>
+                {% endfor %}
+              </ul>
+              <div class="texte">
+                {% for paragraphe in p.description | paragraphes %}
+                <p>{{ paragraphe }}</p>
+                {% endfor %}
+                {% if p.tags and p.tags.length %}<p class="mots">{{ p.tags | join(", ") }}</p>{% endif %}
+                {% if p.lien and p.lien != "#" %}
+                <p><a class="bouton contour lien" href="{{ p.lien }}" target="_blank" rel="noopener">{{ p.texte_lien or "Voir le site en ligne" }} {{ icone("externe") }}</a></p>
+                {% endif %}
+              </div>
             </div>
-        </section>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
 
+      {# ---------- Le parcours : une guirlande par domaine, une ampoule par étape ---------- #}
+      <section class="parcours" id="parcours" aria-labelledby="titre-parcours">
+        <div class="mur" aria-hidden="true"><canvas></canvas></div>
+        <i class="metre" aria-hidden="true"></i>
+        <svg class="cables" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <h2 id="titre-parcours" data-ombre>{{ site.menu.parcours }}</h2>
+
+        <div class="domaine formation">
+          <h3 data-ombre>{{ parcours.titre_formations }}</h3>
+          <ol class="guirlande">
+            {% for e in parcours.formations %}{{ etape(e, "violette") }}{% endfor %}
+          </ol>
+        </div>
+
+        <div class="domaine experience">
+          <h3 data-ombre>{{ parcours.titre_experiences }}</h3>
+          <ol class="guirlande">
+            {% for e in parcours.experiences %}{{ etape(e, "ambree") }}{% endfor %}
+            {% if parcours.prochaine.visible %}
+            {# La dernière ampoule est encore éteinte : c'est le stage #}
+            <li class="etape prochaine">
+              {{ ampoule("ambree") }}
+              <div class="texte">
+                <h4 data-ombre>{{ parcours.prochaine.titre }}</h4>
+                {% if parcours.prochaine.lieu %}<p class="lieu">{{ parcours.prochaine.lieu }}</p>{% endif %}
+                {% if parcours.prochaine.date %}<p class="date">{{ parcours.prochaine.date }}</p>{% endif %}
+                <a class="bouton petit" href="#contact">{{ parcours.prochaine.bouton }}</a>
+              </div>
+            </li>
+            {% endif %}
+          </ol>
+        </div>
+      </section>
+
+      {# ---------- Le contact : l'ampoule suit la souris et éclaire le formulaire ---------- #}
+      {% set f = contact.formulaire %}
+      <section class="contact" id="contact" aria-labelledby="titre-contact">
+        <div class="mur" aria-hidden="true"><canvas></canvas></div>
+        <i class="metre" aria-hidden="true"></i>
+        <svg class="cables" aria-hidden="true"><path /></svg>
+        {{ ampoule("allumee", "baladeuse") }}
+        <h2 id="titre-contact" tabindex="-1" data-ombre><span>{{ contact.titre }}</span></h2>
+        <div class="contact-grille">
+          {# Le formulaire est envoyé par Web3Forms à l'adresse email liée à la clé #}
+          <form class="formulaire" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="{{ f.cle_web3forms }}" />
+            <input type="hidden" name="subject" value="{{ f.objet_mail }}" />
+            <input type="hidden" name="from_name" value="Portfolio {{ nom_complet }}" />
+            {# Piège à robots : une case invisible, qu'un visiteur ne coche jamais #}
+            <input class="piege" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <fieldset>
+              <legend>{{ f.question }}</legend>
+              <div class="choix-liste">
+                {% for s in f.sujets %}
+                <label class="choix" data-ombre="cadre"><input type="radio" name="Objet" value="{{ s.valeur }}"{% if loop.first %} checked{% endif %} /><span>{{ s.libelle }}</span></label>
+                {% endfor %}
+              </div>
+            </fieldset>
+            <div class="champ" id="champ-nom">
+              <label for="nom">Nom &amp; prénom</label>
+              <input data-ombre="cadre" id="nom" name="Nom" type="text" placeholder="Jean Dupont" autocomplete="name" required aria-describedby="erreur-nom" />
+              <p class="erreur" id="erreur-nom" role="alert"></p>
+            </div>
+            <div class="champ" id="champ-email">
+              <label for="email">Email</label>
+              <input data-ombre="cadre" id="email" name="email" type="email" placeholder="jean@exemple.fr" autocomplete="email" required aria-describedby="erreur-email" />
+              <p class="erreur" id="erreur-email" role="alert"></p>
+            </div>
+            <div class="champ" id="champ-entreprise">
+              <label for="entreprise">Entreprise (facultatif)</label>
+              <input data-ombre="cadre" id="entreprise" name="Entreprise" type="text" placeholder="Nom de l’entreprise ou de l’école" autocomplete="organization" />
+            </div>
+            <div class="champ" id="champ-message">
+              <label for="message">Message</label>
+              <textarea data-ombre="cadre" id="message" name="Message" rows="4" minlength="10" placeholder="{{ f.exemple_message }}" required aria-describedby="erreur-message"></textarea>
+              <p class="erreur" id="erreur-message" role="alert"></p>
+            </div>
+            <button class="bouton" type="submit" data-ombre="cadre">{{ f.bouton }}</button>
+            <p class="etat" role="status"></p>
+          </form>
+
+          <div class="direct">
+            <h3 data-ombre>{{ contact.titre_direct }}</h3>
+            <p><a class="mail" href="mailto:{{ contact.email }}">{{ icone("mail") }}{{ contact.email }}</a></p>
+            <p class="reseaux">
+              {% for r in contact.reseaux %}
+              {% if r.lien %}
+              <a href="{{ r.lien }}" target="_blank" rel="noopener">{{ r.nom }} {{ icone("externe") }}</a>
+              {% else %}
+              <span class="bientot">{{ r.nom }}, bientôt</span>
+              {% endif %}
+              {% endfor %}
+            </p>
+          </div>
+        </div>
+
+        <footer class="pied">
+          <p class="vibe">{{ site.phrase_bas }}</p>
+          <p class="date">© <span class="annee">{{ annee }}</span> {{ nom_complet }} · {{ site.ville_horloge }}<span class="heure"></span></p>
+          <a href="#accueil">{{ site.retour_haut }} {{ icone("haut") }}</a>
+        </footer>
+      </section>
     </main>
 
-    <footer class="footer">
-        <span>© <span id="annee"></span> {{ site.prenom }} {{ site.nom }} — {{ site.pied_de_page }}</span>
-        <span>{{ site.ville_horloge }} · <span id="heure">--:--</span></span>
-        <a href="#accueil" data-cursor="Tout en haut">{{ site.retour_haut }}</a>
-    </footer>
-
-    <script src="/asset/js/main.js"></script>
-</body>
+    {# ---------- La fenêtre d'un projet agrandi, remplie par le JavaScript ---------- #}
+    <dialog class="agrandi" aria-labelledby="agrandi-titre">
+      <div class="agrandi-page">
+        <button class="bouton contour petit fermer" type="button">Fermer {{ icone("croix") }}</button>
+        <div class="agrandi-image">
+          <div class="morceaux" aria-hidden="true"></div>
+        </div>
+        <div class="galerie" role="group" aria-label="Images du projet"></div>
+        <div class="agrandi-texte">
+          <h2 id="agrandi-titre"></h2>
+          <p class="type"></p>
+          <div class="corps"></div>
+        </div>
+        <button class="suivant" type="button"><span>Projet suivant</span><strong></strong>{{ icone("droite") }}</button>
+      </div>
+    </dialog>
+  </body>
 </html>

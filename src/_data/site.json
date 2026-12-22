@@ -2,16 +2,19 @@
   "prenom": "Lucas",
   "nom": "Druart",
   "initiales": "LD",
-  "titre_onglet": "Lucas Druart — Webdesigner",
-  "description": "Portfolio de Lucas Druart, étudiant en création numérique et webdesign à La Manu Compiègne.",
+  "titre_onglet": "Lucas Druart, étudiant en webdesign",
+  "description": "Portfolio de Lucas Druart, étudiant en création numérique et webdesign à La Manu Compiègne. Recherche un stage du 26 avril au 18 juin 2027, puis une alternance.",
+  "adresse": "https://lucas-druart.pages.dev",
+  "image_partage": "/asset/img/partage.jpg",
   "menu": {
     "apropos": "À propos",
-    "projets": "Projets",
     "competences": "Compétences",
+    "projets": "Projets",
     "parcours": "Parcours",
+    "cv": "CV",
     "contact": "Contact"
   },
-  "pied_de_page": "conçu & codé à la main",
+  "phrase_bas": "Site vibe codé, et assumé. Blâmer l'IA est contre-productif : le monde change, adaptons-nous ou subissons ce changement.",
   "ville_horloge": "Noyon, FR",
-  "retour_haut": "Retour en haut ↑"
+  "retour_haut": "Retour en haut"
 }

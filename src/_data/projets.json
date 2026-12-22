@@ -2,106 +2,119 @@
   "liste": [
     {
       "nom": "Sortir !",
-      "type": "Application mobile · UX/UI · 2026",
-      "adresse": "sortir — app & landing page",
-      "lien": "#",
-      "image": "/asset/img/projets/sortir.jpg",
-      "image_alt": "Landing page de l'application Sortir ! : le titre Des sorties à plusieurs, sans prise de tête, et deux écrans de l'app sur un dégradé bleu, rose et pêche",
-      "description": "Application mobile pour organiser une sortie à plusieurs sans prise de tête : prix par personne affiché avant de choisir, vote du groupe en un clic, infos claires pour les familles et sorties ouvertes aux personnes seules. Après la recherche (3 personas, journey map, wireframes), j'ai conçu sur Figma le design system, les maquettes et le prototype de l'app, puis sa landing page.",
-      "tags": [
-        "UX/UI",
-        "Figma",
-        "Design system",
-        "Prototype",
-        "Landing page",
-        "Personas"
-      ],
+      "type": "Application mobile, UX/UI",
+      "precision": "Projet d'école, 2026",
       "images": [
         {
+          "image": "/asset/img/projets/sortir.jpg",
+          "alt": "Page d'accueil de Sortir ! : « Des sorties à plusieurs, sans prise de tête. » et deux écrans de l'application"
+        },
+        {
           "image": "/asset/img/projets/sortir-fonctionnalites.jpg",
-          "alt": "Landing page Sortir ! : section Fonctionnalités, quatre cartes (prix par personne, vote du groupe, infos famille, sorties ouvertes)"
+          "alt": "Les quatre fonctionnalités de l'application"
         },
         {
           "image": "/asset/img/projets/sortir-etapes.jpg",
-          "alt": "Landing page Sortir ! : section Comment ça marche, trois écrans de l'app pour filtrer, comparer et voter"
+          "alt": "Les trois étapes pour réserver"
         },
         {
           "image": "/asset/img/projets/sortir-avis.jpg",
-          "alt": "Landing page Sortir ! : trois avis d'utilisateurs basés sur les personas"
+          "alt": "Les avis fictifs des trois personas"
         },
         {
           "image": "/asset/img/projets/sortir-telecharger.jpg",
-          "alt": "Landing page Sortir ! : appel à télécharger l'app, avec l'icône et le titre Ta prochaine sortie commence ici"
+          "alt": "L'appel à télécharger l'application"
         }
-      ]
+      ],
+      "description": "Application mobile pour organiser une sortie à plusieurs : le prix par personne est affiché avant de choisir, le groupe vote en un clic, les familles ont des infos claires et les sorties sont ouvertes aux personnes seules.\n\nAprès la recherche (3 personas, journey map, wireframes), j'ai conçu sur Figma le design system, les maquettes et le prototype de l'app, puis sa landing page.",
+      "tags": [
+        "UX/UI",
+        "Figma",
+        "design system",
+        "prototype",
+        "landing page",
+        "personas"
+      ],
+      "lien": ""
     },
     {
       "nom": "Novae",
-      "type": "Identité visuelle · Projet perso · 2026",
-      "adresse": "novae — identité esport",
-      "lien": "#",
-      "image": "/asset/img/projets/novae.jpg",
-      "image_alt": "Maillot Novae vu de face, bleu nuit et or, sur fond sombre",
-      "description": "Identité visuelle d'une équipe esport fictive : logo, couleurs bleu nuit et or, motif de constellations, puis un maillot conceptuel mis en situation sur des mockups de face et de dos. Projet personnel.",
-      "tags": [
-        "Branding",
-        "Identité visuelle",
-        "Esport",
-        "Photoshop",
-        "Illustrator"
-      ],
+      "type": "Identité visuelle",
+      "precision": "Projet perso, 2026",
       "images": [
         {
-          "image": "/asset/img/projets/novae-dos.jpg",
-          "alt": "Dos du maillot Novae : pseudo RAZMO, numéro 07 et cadran des constellations"
+          "image": "/asset/img/projets/novae-logo.jpg",
+          "alt": "Le logo de Novae : les lettres A et E liées, en or sur fond noir"
         },
         {
           "image": "/asset/img/projets/novae-banniere.jpg",
-          "alt": "Bannière Novae Esport : « L'étoile montante de l'esport français »"
+          "alt": "La bannière Novæsport, bleu nuit et or, avec le motif de constellations"
         },
         {
-          "image": "/asset/img/projets/novae-logo.jpg",
-          "alt": "Logo Novae : monogramme Æ doré sur fond noir"
+          "image": "/asset/img/projets/novae.jpg",
+          "alt": "Le maillot conceptuel, vu de face"
+        },
+        {
+          "image": "/asset/img/projets/novae-dos.jpg",
+          "alt": "Le maillot conceptuel, vu de dos"
         }
-      ]
+      ],
+      "description": "Identité visuelle d'une équipe esport fictive : le logo, les couleurs bleu nuit et or, le motif de constellations, puis un maillot conceptuel mis en situation sur des mockups de face et de dos.",
+      "tags": [
+        "Branding",
+        "identité visuelle",
+        "esport",
+        "Photoshop",
+        "Illustrator"
+      ],
+      "lien": ""
     },
     {
       "nom": "Les Étangs H2O",
-      "type": "Site client · 2026",
-      "adresse": "les-etangs-h2o",
-      "lien": "#",
-      "image": "/asset/img/projets/h2o.jpg",
-      "image_alt": "Site des Étangs H2O : photos aériennes des étangs et de pêcheurs avec leurs carpes, titre Les Étangs H2O 60400 Varesnes",
+      "type": "Site internet",
+      "precision": "Site client, 2026",
+      "images": [
+        {
+          "image": "/asset/img/projets/h2o.jpg",
+          "alt": "Page d'accueil du site Les Étangs H2O, un domaine de pêche à Varesnes"
+        }
+      ],
       "description": "Site d'un domaine de pêche à Varesnes : maquette et design system, puis un site que le client met à jour lui-même (actualités, tarifs, galerie) depuis une interface d'administration.",
       "tags": [
         "Design system",
         "Eleventy",
-        "Decap CMS",
-        "Netlify"
-      ]
+        "Decap CMS"
+      ],
+      "lien": "https://etangs-h2o.pages.dev"
     },
     {
       "nom": "Menta One",
-      "type": "Identité visuelle · Site e-commerce · Projet de groupe",
-      "adresse": "menta-one — boutique",
-      "lien": "#",
-      "image": "/asset/img/projets/menta-one.jpg",
-      "image_alt": "Page d'accueil du site Menta One : logo, filtres par marque et catalogue de vêtements de sport avec boutons Ajouter au panier",
-      "description": "Marque fictive de vêtements de sport, créée en groupe de A à Z : l'identité visuelle (logo, valeurs, analyse sémiologique), le design du site, puis le code. En JavaScript, le catalogue s'affiche depuis un fichier de produits et le panier garde les articles, les quantités et le total d'une page à l'autre.",
+      "type": "Identité visuelle, site e-commerce",
+      "precision": "Projet de groupe",
+      "images": [
+        {
+          "image": "/asset/img/projets/menta-one-logo.jpg",
+          "alt": "Le logo de Menta One, avec la phrase « One mind, one goal »"
+        },
+        {
+          "image": "/asset/img/projets/menta-one.jpg",
+          "alt": "Le catalogue de Menta One, avec quatre vêtements de sport"
+        },
+        {
+          "image": "/asset/img/projets/menta-one-panier.jpg",
+          "alt": "Le panier de Menta One, avec trois articles et le récapitulatif"
+        }
+      ],
+      "description": "Marque fictive de vêtements de sport, créée en groupe de A à Z : l'identité visuelle (logo, valeurs, analyse sémiologique), le design du site, puis le code.\n\nEn JavaScript, le catalogue s'affiche depuis un fichier de produits et le panier garde les articles, les quantités et le total d'une page à l'autre.",
       "tags": [
         "Identité visuelle",
-        "Design",
+        "design",
         "HTML",
         "CSS",
         "JavaScript",
-        "Travail d'équipe"
+        "travail d'équipe"
       ],
-      "images": [
-        {
-          "image": "/asset/img/projets/menta-one-panier.jpg",
-          "alt": "Page panier du site Menta One : trois articles avec leurs quantités, le récapitulatif avec le prix total et les modes de paiement"
-        }
-      ]
+      "lien": ""
     }
   ]
 }

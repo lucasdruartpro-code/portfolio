@@ -1,0 +1,61 @@
+{# Petits morceaux réutilisés dans src/index.njk : icônes, logo, ampoule. #}
+
+{% set traces = {
+  menu: "M4 8.5h16M4 15.5h16",
+  croix: "m6 6 12 12M18 6 6 18",
+  page: "M7 3.5h7l4.5 4.5v12.5h-11.5ZM14 3.5V8h4.5M10 12.5h5.5M10 16h5.5",
+  telecharger: "M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14",
+  haut: "M12 20V4m0 0L6 10m6-6 6 6",
+  droite: "M4 12h16m0 0-5.5-5.5M20 12l-5.5 5.5",
+  agrandir: "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7",
+  externe: "M7 17 17 7M9 7h8v8",
+  lieu: "M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21ZM14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z",
+  ecole: "m3 9.5 9-4.5 9 4.5-9 4.5-9-4.5ZM7 11.5v4.3c0 1 2.2 2.7 5 2.7s5-1.7 5-2.7v-4.3",
+  mail: "M5.5 5.5h13A2.5 2.5 0 0 1 21 8v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16V8a2.5 2.5 0 0 1 2.5-2.5ZM4 8l8 5.5L20 8"
+} %}
+
+{% macro icone(nom) %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ traces[nom] }}" /></svg>{% endmacro %}
+
+{# La souris dont la molette bouge, sous l'étiquette choisie #}
+{% macro molette() %}<svg viewBox="0 0 24 34" aria-hidden="true"><rect x="2" y="2" width="20" height="30" rx="10" /><path class="molette" d="M12 9v5" /></svg>{% endmacro %}
+
+{% macro logo(site) %}<a class="logo" href="#accueil" aria-label="{{ site.prenom }} {{ site.nom }}, revenir au bureau"><span>{{ site.initiales }}</span></a>{% endmacro %}
+
+{# Une ampoule éteinte et, posée dessus, la même allumée : le JavaScript règle la seconde #}
+{% macro ampoule(couleur, classe) %}<span class="ampoule{{ ' ' + classe if classe }}" aria-hidden="true"><img src="/asset/scene/lumiere/amp-eteinte.webp" width="520" height="760" alt="" loading="lazy" /><img class="allumee" src="/asset/scene/lumiere/amp-{{ couleur }}.webp" width="520" height="760" alt="" loading="lazy" /></span>{% endmacro %}
+
+{# Une étape de la guirlande, dans Parcours #}
+{% macro etape(e, couleur) %}
+            <li class="etape">
+              {{ ampoule(couleur) }}
+              <div class="texte">
+                <h4 data-ombre>{{ e.titre }}</h4>
+                {% if e.lieu %}<p class="lieu">{{ e.lieu }}</p>{% endif %}
+                {% if e.date %}<p class="date">{{ e.date }}</p>{% endif %}
+                {% if e.points and e.points.length %}
+                <ul class="missions">
+                  {% for point in e.points %}
+                  <li>{{ point }}</li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </div>
+            </li>
+{% endmacro %}
+
+{# Une ligne du CV. Sans détails pour le CV, on reprend ceux de la guirlande. #}
+{% macro ligne_cv(e) %}
+                      <div class="cv-ligne">
+                        <h4>{{ e.titre_cv or e.titre }}</h4>
+                        {% if e.lieu %}<p>{{ e.lieu }}</p>{% endif %}
+                        {% if e.date %}<p class="cv-date">{{ e.date }}</p>{% endif %}
+                        {% set details = e.points_cv if e.points_cv and e.points_cv.length else e.points %}
+                        {% if details and details.length %}
+                        <ul>
+                          {% for point in details %}
+                          <li>{{ point }}</li>
+                          {% endfor %}
+                        </ul>
+                        {% endif %}
+                      </div>
+{% endmacro %}

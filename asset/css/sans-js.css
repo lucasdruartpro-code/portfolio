@@ -1,0 +1,37 @@
+/* Quand le JavaScript est coupé, ou qu'il n'a pas pu charger : tout s'affiche à plat,
+   et ce qui ne marcherait pas est caché. */
+.cv,
+.detail {
+  display: block;
+}
+.etiquettes,
+.invite,
+.agrandir,
+.menu,
+.images li:first-child {
+  display: none;
+}
+.vignette {
+  pointer-events: none;
+}
+.detail {
+  margin-top: 18px;
+  font-size: calc(16 * var(--t));
+}
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.images img {
+  display: block;
+  width: 128px;
+  height: auto;
+  border-radius: 6px;
+}
+.texte p + p {
+  margin-top: 12px;
+}

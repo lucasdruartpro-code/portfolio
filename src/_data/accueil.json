@@ -1,13 +1,20 @@
 {
-  "badge": "Recherche un stage, puis une alternance",
-  "role": "Étudiant en création numérique\n& webdesign",
-  "debut_phrase": "je suis",
-  "mots": ["webdesigner", "créatif", "futur chef de projet", "passionné d'UI"],
-  "bouton_projets": "Voir mes projets",
-  "bouton_contact": "Me contacter",
-  "photo": "/asset/img/lucas-portrait.png",
-  "photo_alt": "Portrait de Lucas Druart en costume noir, chemise blanche et cravate noire",
-  "photo_etiquette": "lucas.png",
-  "nom_curseur": "Lucas",
-  "bandeau": ["Webdesign", "UI / UX", "HTML & CSS", "JavaScript", "Figma", "WordPress", "Photoshop", "Illustrator"]
+  "description_scene": "Mon bureau en 3D, la nuit : un grand écran qui affiche ce portfolio, un ordinateur portable avec mon CV, un téléphone posé devant, un clavier, une souris, une manette violette et une lampe jaune.",
+  "etiquette_portfolio": "Mon portfolio",
+  "etiquette_cv": "Mon CV",
+  "etiquette_telephone": "Version téléphone",
+  "etiquette_ordinateur": "Version ordinateur",
+  "invitation_clic": "Cliquez sur un écran, ou faites défiler",
+  "invitation_doigt": "Touchez un écran, ou faites défiler",
+  "defiler_portfolio": "Faites défiler pour entrer",
+  "defiler_cv": "Faites défiler pour ouvrir mon CV",
+  "message_telephone": {
+    "titre": "Le téléphone se visite sur un téléphone.",
+    "texte": "Scannez ce code avec le vôtre.",
+    "qr": "/asset/img/qr-portfolio.svg"
+  },
+  "message_ordinateur": {
+    "titre": "Cet écran se visite sur ordinateur.",
+    "texte": "Ici, entrez par le téléphone, juste devant."
+  }
 }

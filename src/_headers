@@ -1,0 +1,8 @@
+# Lu par Cloudflare Pages : combien de temps le navigateur garde les fichiers lourds.
+# Si une image de asset/scene change, les visiteurs déjà venus la verront au plus tard 7 jours après.
+
+/asset/scene/*
+  Cache-Control: public, max-age=604800
+
+/asset/fonts/*
+  Cache-Control: public, max-age=2592000

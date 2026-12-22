@@ -1,28 +1,12 @@
 {
-  "citation": "Créatif avant tout, je conçois des interfaces pensées pour les personnes qui vont les utiliser. Je suis convaincu qu'un bon design ne s'arrête pas à l'esthétique : il doit guider l'utilisateur naturellement. J'aime marier la technique et le visuel pour créer des parcours digitaux fluides, modernes et agréables.",
-  "mots_cles": [
-    "interfaces",
-    "design",
-    "technique",
-    "visuel"
-  ],
+  "role": "Étudiant en création numérique & webdesign",
+  "recherche": "Recherche un stage du 26 avril au 18 juin 2027, puis une alternance.",
+  "presentation": "Étudiant en web design, j'avance avec une priorité : apprendre en faisant. Mon objectif est de maîtriser les bases techniques et créatives indispensables pour bâtir une carrière solide et évoluer en continu, tant sur le plan humain que professionnel.",
+  "a_cote": "À côté de l'école, je développe mon entreprise de design, Razmo Creative.",
   "lieu": "Noyon, France",
   "ecole": "La Manu, Compiègne",
-  "statut": "Stage du 26 avril au 18 juin 2027, puis alternance",
-  "chiffres": [
-    {
-      "valeur": 15,
-      "libelle": "outils & logiciels"
-    },
-    {
-      "valeur": 3,
-      "libelle": "expériences pro"
-    },
-    {
-      "valeur": 2029,
-      "depart": 2000,
-      "libelle": "diplôme visé"
-    }
-  ],
-  "cv": "/asset/cv/lucas-druart-cv.pdf"
+  "photo": "/asset/img/lucas-portrait.webp",
+  "photo_alt": "Portrait de Lucas Druart en costume noir, chemise blanche et cravate noire",
+  "bouton_cv": "Voir mon CV",
+  "bouton_contact": "Me contacter"
 }
