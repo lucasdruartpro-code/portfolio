@@ -169,7 +169,7 @@ collections:
           - { label: À côté de l'école, name: a_cote, widget: text, required: false, hint: "La petite phrase sur ton entreprise. Laisse vide pour la cacher." }
           - { label: Lieu, name: lieu, widget: string, required: false }
           - { label: École, name: ecole, widget: string, required: false }
-          - { label: Photo, name: photo, widget: image, hint: "Une image carrée, 800 × 800 au moins." }
+          - { label: Photo, name: photo, widget: image, hint: "Une image verticale, 900 × 1200 au moins. Elle remplit tout le cadre. Sur téléphone, on la voit d'un peu plus près, vers le haut." }
           - { label: Description de la photo, name: photo_alt, widget: string, hint: Pour les personnes qui ne voient pas l'image. }
           - { label: Bouton vers le CV, name: bouton_cv, widget: string }
           - { label: Bouton vers le contact, name: bouton_contact, widget: string }

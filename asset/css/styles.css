@@ -407,17 +407,28 @@ h1 {
   width: calc(446 * var(--u));
   height: calc(612 * var(--u));
   border-radius: calc(26 * var(--u));
-  background: var(--lavande);
+  background: var(--table);
   overflow: hidden;
 }
+/* La photo remplit le cadre et dépasse de 12 px tout autour : elle a la place de bouger (voir portrait.js). */
 .portrait img {
   position: absolute;
-  left: 50%;
-  bottom: -1px;
-  width: calc(652 * var(--u));
-  height: auto;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
   max-width: none;
-  transform: translateX(-51.5%);
+  object-fit: cover;
+  object-position: 50% 25%;
+  color: transparent; /* tant que la photo n'est pas là, sa description ne s'affiche pas en travers du cadre */
+}
+/* Un fin contour de lumière, pour détacher la photo du fond, lui aussi très sombre */
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 214 150 / 0.16);
+  pointer-events: none;
 }
 
 .lumieres {
@@ -2051,8 +2062,10 @@ legend {
     height: calc(160 * var(--u));
     border-radius: calc(18 * var(--u));
   }
+  /* Petit cadre : on se rapproche du visage. */
   .portrait img {
-    width: calc(184 * var(--u));
+    scale: 1.16;
+    transform-origin: 64% 20%;
   }
   h1 {
     font-size: calc(58 * var(--u));
@@ -2494,9 +2507,6 @@ legend {
     width: calc(190 * var(--u));
     height: calc(230 * var(--u));
     border-radius: calc(24 * var(--u));
-  }
-  .portrait img {
-    width: calc(264 * var(--u));
   }
   h1 {
     font-size: calc(86 * var(--u));

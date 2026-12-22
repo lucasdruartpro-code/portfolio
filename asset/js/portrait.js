@@ -1,4 +1,5 @@
-/* La photo de la page « À propos » suit un tout petit peu la souris, comme derrière une fenêtre. */
+/* La photo de la page « À propos » suit un tout petit peu la souris, comme derrière une fenêtre.
+   Elle dépasse du cadre de 12 px (voir .portrait img) : elle ne doit jamais bouger de plus. */
 import { anime, borne, calme, souris, suit } from './outils.js';
 
 export function portrait() {
@@ -17,8 +18,7 @@ export function portrait() {
   anime(cadre, (_, dt) => {
     const la = page.classList.contains('plate'),
       bx = la ? vx * -9 : 0,
-      /* Vers le bas seulement : le bas de la photo touche toujours le bord. */
-      by = la ? (1 - vy) * 3.5 : 0;
+      by = la ? vy * -5 : 0;
     if (Math.abs(bx - x) + Math.abs(by - y) < 0.02) return;
     x = suit(x, bx, 6, dt);
     y = suit(y, by, 6, dt);
